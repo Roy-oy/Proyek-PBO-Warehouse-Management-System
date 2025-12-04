@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Line?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="aplikasi_manajemen_inventaris_gudang.controller.DashboardController"
+            prefHeight="600.0" prefWidth="1000.0"
+            style="-fx-background-color: #EAEAEA;">
+
+    <top>
+        <VBox>
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #2E4C6D; -fx-padding: 15;">
+                <Label text="Warehouse Management System" 
+                       style="-fx-font-size: 20px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Logout" fx:id="logoutButton" onAction="#handleLogout" 
+                        style="-fx-background-color: white; -fx-text-fill: #2E4C6D; -fx-font-weight: bold;"/>
+            </HBox>
+            <Line strokeWidth="2" stroke="orange" />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #EAEAEA;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search by Name or Category" 
+                           style="-fx-border-color: #A3C6E0; -fx-background-radius: 5; -fx-padding: 5;"/>
+                <Button text="Search" onAction="#handleSearch" 
+                        style="-fx-background-color: #2E4C6D; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+            <TableView fx:id="itemTable" VBox.vgrow="ALWAYS" 
+                       style="-fx-background-color: white; -fx-border-color: #A3C6E0; -fx-border-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0.0, 0, 1);">
+                <columns>
+                    <TableColumn text="ID" fx:id="idColumn"/>
+                    <TableColumn text="Name" fx:id="nameColumn"/>
+                    <TableColumn text="Category" fx:id="categoryColumn"/>
+                    <TableColumn text="Stock" fx:id="stockColumn"/>
+                    <TableColumn text="Location" fx:id="locationColumn"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Add Item" onAction="#handleAddItem" 
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                <Button text="Edit Item" onAction="#handleEditItem" 
+                        style="-fx-background-color: #FFC107; -fx-text-fill: white;"/>
+                <Button text="Delete Item" onAction="#handleDeleteItem" 
+                        style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>
